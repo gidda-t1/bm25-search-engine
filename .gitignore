@@ -1,0 +1,13 @@
+# Ignore compiled executables
+search
+merge
+main
+*.o
+
+# Ignore massive data files
+master_index.txt
+doc_map.txt
+lexicon.txt
+
+# Ignore data folders
+index_blocks/

@@ -1,0 +1,9 @@
+map.clear() -> makes the map empty and size becomes '0', but the formed containers are not deleted. So making insertion faster next time.
+ofstream -> stream class to create a file and write in the file
+why 'rb' mode -> We are saying OS that dont do anything with my data, just read every byte(byte by byte). Our file is .bz2 which is a mathematical equation, we just cant read it in the text form so we need binary form mode
+ifstream -> Input file stream(reading files): sucks the data from the hard drive to the cpp program. Uses (>>) operator. 
+ofstream -> Output file stream(writing files): pushing data from cpp program to hard drive. Uses (<<) operator.
+            to read a file -- ifstream variabl_name("filename")
+            to write a file -- outstream variabl_name("filename")
+            ifstream and outstream are classes with .open("filename") and .close() members functions
+            

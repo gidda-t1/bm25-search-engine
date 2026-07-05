@@ -1,0 +1,27 @@
+
+For a large data we can't just store them somewhere and just answer the query. 
+So we organize the data in such a way that we answer the query in a short time.
+
+
+Compiling code -> g++ -O3 main.cpp -o main -lexpat -lbz2 
+                    -O3 for maximize optimiztion for maximum speed, here 3 means optimiztion level 3
+
+
+Phase 1: Data streaming and cleaning
+      a. Parsing setup using "libb2z" and "expat" libraries.
+      b. Text Normalization - wrting a highly optimized string tokenizer.
+      c.Testing on small, medium and large dump from wikipedia.
+
+Phase 2: SPIMI Block generation 
+      a. In memory indexing - Collecting the words in unordered_map and tracking the RAM dynamically.
+      b. Binary file I/O -- writing the unordered_map (word, docIDs) in a txt file
+      c. Testing on small, medium and large dump from wikipedia
+
+Phase 3: Consolidate all the index_blocks into one global unified index
+      a. MinHeap logic - Priority queue mechanicss to pull the smallest token across K open file streams simultaneously.
+      b. Writing final global_index.txt file, and lexicon.dat containing byte-offsets
+      c. Optimization -- to prevent disk thrashing.
+
+Phase 4: Ranking, BM25, Profiling
+      a. Query pipeline
+      b. Performance tuning.
